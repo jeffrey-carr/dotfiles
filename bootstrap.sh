@@ -41,6 +41,9 @@ done
 # often fails to trigger live-reloads if the directory itself is a symlink.
 echo "  -> Stowing ghostty (Deep Link for reload stability)..."
 mkdir -p ~/.config/ghostty
+if [ ! -f "$DOTFILES_DIR/ghostty/.config/ghostty/theme-current.conf" ]; then
+    echo 'theme = "catppuccin-frappe"' > "$DOTFILES_DIR/ghostty/.config/ghostty/theme-current.conf"
+fi
 ln -sf "$DOTFILES_DIR/ghostty/.config/ghostty/config" ~/.config/ghostty/config
 ln -sf "$DOTFILES_DIR/ghostty/.config/ghostty/themes" ~/.config/ghostty/themes
 ln -sf "$DOTFILES_DIR/ghostty/.config/ghostty/theme-current.conf" ~/.config/ghostty/theme-current.conf
