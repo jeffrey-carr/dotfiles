@@ -6,9 +6,9 @@ export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 current_session=$(tmux display-message -p '#S' 2>/dev/null)
 
 list_candidates() {
-  # 1. Existing tmux sessions (excluding current session and hidden scratch session)
+  # 1. Existing tmux sessions (excluding current session and hidden overlay sessions)
   tmux list-sessions -F '#{session_name}' 2>/dev/null | while read -r s; do
-    if [[ -n "$s" && "$s" != "$current_session" && "$s" != "scratch" ]]; then
+    if [[ -n "$s" && "$s" != "$current_session" && "$s" != "scratch" && "$s" != "tetris" && "$s" != arcade_* ]]; then
       printf "[session] %s\n" "$s"
     fi
   done

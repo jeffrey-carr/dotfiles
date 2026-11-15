@@ -13,6 +13,12 @@ brew "zsh-syntax-highlighting"
 brew "lazygit"
 brew "git-delta"
 brew "btop"
+brew "vitetris"
+brew "gittype"
+brew "nsnake"
+brew "moon-buggy"
+brew "ninvaders"
+brew "myman"
 
 # Casks (GUI Applications)
 cask "ghostty"
