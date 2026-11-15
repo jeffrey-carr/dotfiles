@@ -1,6 +1,4 @@
--- Parsers this config manages. kulala.nvim installs its own `kulala_http`
--- parser, which nvim-treesitter has no grammar for, so a bare `:TSUpdate`
--- errors on it. Updating this explicit list instead keeps it quiet.
+-- Parsers this config manages.
 local ensure_installed = {
 	"html_tags", -- required dependency for svelte
 	"c",
