@@ -24,3 +24,6 @@ confirm-close-surface = false
 
 # Mouse & Input
 mouse-hide-while-typing = true
+
+background-opacity = 0.9
+background-blur = macos-glass-regular

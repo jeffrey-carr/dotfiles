@@ -117,7 +117,7 @@ def main():
     options = {
         "status-style": f"bg={status_bg},fg={status_fg}",
     }
-    for opt in ("window-status-format", "window-status-current-format", "status-left", "status-right"):
+    for opt in ("window-status-format", "window-status-current-format", "status-left", "status-right", "pane-border-format"):
         if opt in templates:
             options[opt] = substitute(templates[opt], colors)
 

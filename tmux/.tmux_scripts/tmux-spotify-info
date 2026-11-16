@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""Render the currently playing or paused Spotify track for tmux."""
+
+import subprocess
+
+APPLESCRIPT = """
+if application "Spotify" is running then
+  tell application "Spotify"
+    if player state is playing then
+      return "playing\\t" & (artist of current track) & "\\t" & (name of current track)
+    else if player state is paused then
+      return "paused\\t" & (artist of current track) & "\\t" & (name of current track)
+    end if
+  end tell
+end if
+"""
+
+
+def main():
+    try:
+        out = subprocess.check_output(
+            ["osascript", "-e", APPLESCRIPT],
+            stderr=subprocess.DEVNULL,
+            text=True,
+            timeout=0.8,
+        ).strip()
+    except Exception:
+        return
+
+    if not out or "\t" not in out:
+        return
+
+    parts = out.split("\t", 2)
+    if len(parts) != 3:
+        return
+
+    st, artist, track = (p.strip() for p in parts)
+    if not track or st not in ("playing", "paused"):
+        return
+
+    icon = "♫" if st == "playing" else "󰏤"
+    if artist:
+        print(f"{icon} {artist} - {track}", end="")
+    else:
+        print(f"{icon} {track}", end="")
+
+
+if __name__ == "__main__":
+    main()
