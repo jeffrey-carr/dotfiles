@@ -1,4 +1,6 @@
+# Base lazygit config. The tmux overlay (prefix + g) launches lazygit through
+# ~/.tmux_scripts/lazygit-themed.py, which layers the active shades theme's colors
+# (UI and delta) on top of this file. This renderer is the theme-neutral fallback.
 git:
-  paging:
-    colorArg: always
-    pager: delta --light --paging=never --syntax-theme="GitHub"
+  diffRenderers:
+    - command: delta --{{colorScheme}} --paging=never --syntax-theme=ansi

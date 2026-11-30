@@ -6,30 +6,14 @@ the same socket, so a brand-new tmux server doesn't have to wait for the next
 `shades set <theme>` broadcast to get its pill styling.
 """
 
-import os
 import re
-import socket
 import subprocess
 import sys
 
-SOCKET_PATH = "/tmp/theme-change.sock"
-SHADES_YAML = os.path.expanduser("~/.config/shades/shades.yaml")
-
-
-def query_current_theme(sock_path, timeout=1.0):
-    if not os.path.exists(sock_path):
-        return None
-    try:
-        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as s:
-            s.settimeout(timeout)
-            s.connect(sock_path)
-            s.sendall(b"get:\n")
-            data = s.recv(4096)
-    except OSError:
-        return None
-    text = data.decode(errors="ignore").strip()
-    m = re.match(r"^set:(.+)$", text)
-    return m.group(1) if m else None
+# Importing shades_theme would otherwise write a __pycache__/ next to it, which stow
+# would then link into ~/.tmux_scripts.
+sys.dont_write_bytecode = True
+from shades_theme import SOCKET_PATH, parse_theme_colors, query_current_theme, read_shades_lines
 
 
 def parse_tmux_client_block(lines):
@@ -50,45 +34,6 @@ def parse_tmux_client_block(lines):
     return templates
 
 
-def parse_theme_colors(lines, theme_name, variant_name):
-    colors = {}
-    state = "seek-themes"
-    for line in lines:
-        if state == "seek-themes":
-            if line.rstrip("\n") == "themes:":
-                state = "seek-theme"
-            continue
-        if state == "seek-theme":
-            if re.match(rf"^  {re.escape(theme_name)}:\s*$", line):
-                state = "seek-variants"
-            continue
-        if state == "seek-variants":
-            if re.match(r"^    variants:\s*$", line):
-                state = "seek-variant"
-            elif re.match(r"^  \S", line) and not re.match(r"^    ", line):
-                state = "seek-theme"
-            continue
-        if state == "seek-variant":
-            if re.match(rf"^      {re.escape(variant_name)}:\s*$", line):
-                state = "seek-colors"
-            elif re.match(r"^    \S", line) and not re.match(r"^      ", line):
-                break
-            continue
-        if state == "seek-colors":
-            if re.match(r"^        colors:\s*$", line):
-                state = "capture"
-            elif re.match(r"^      \S", line) and not re.match(r"^        ", line):
-                break
-            continue
-        if state == "capture":
-            m = re.match(r'^          (\w+):\s*"(.*)"\s*$', line)
-            if m:
-                colors[m.group(1)] = m.group(2)
-            elif not re.match(r"^          ", line):
-                break
-    return colors
-
-
 def substitute(template, colors):
     for name, value in colors.items():
         template = template.replace("{" + name + "}", value)
@@ -101,10 +46,9 @@ def main():
         return
     theme_name, variant_name = theme_full.split(";", 1)
 
-    if not os.path.exists(SHADES_YAML):
+    lines = read_shades_lines()
+    if lines is None:
         return
-    with open(SHADES_YAML) as f:
-        lines = f.readlines()
 
     templates = parse_tmux_client_block(lines)
     colors = parse_theme_colors(lines, theme_name, variant_name)
