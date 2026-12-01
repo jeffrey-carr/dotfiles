@@ -48,6 +48,13 @@ ln -sf "$DOTFILES_DIR/ghostty/.config/ghostty/config" ~/.config/ghostty/config
 ln -sf "$DOTFILES_DIR/ghostty/.config/ghostty/themes" ~/.config/ghostty/themes
 ln -sf "$DOTFILES_DIR/ghostty/.config/ghostty/theme-current.conf" ~/.config/ghostty/theme-current.conf
 
+# On macOS, lazygit defaults to ~/Library/Application Support/lazygit/config.yml
+# unless LG_CONFIG_FILE is set (e.g. by tmux's lazygit-themed.py or zsh).
+if [[ "$(uname)" == "Darwin" ]]; then
+    mkdir -p "$HOME/Library/Application Support/lazygit"
+    ln -sf "$HOME/.config/lazygit/config.yml" "$HOME/Library/Application Support/lazygit/config.yml"
+fi
+
 # 4.5 Install Shades and Setup Launchd Daemons
 echo "⚙️ Installing shades..."
 go install github.com/brianmargolis/shades@latest

@@ -75,6 +75,7 @@ function vi-yank-to-clipboard {
 zle -N vi-yank-to-clipboard
 bindkey -M viopp 'y' vi-yank-to-clipboard
 export PAGER="less"
+export LG_CONFIG_FILE="$HOME/.config/lazygit/config.yml"
 export LANG="en_US.UTF-8"
 
 # -----------------------------------------------------------------------------
