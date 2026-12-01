@@ -45,9 +45,36 @@
 	
 [diff]
 	tool = vimdiff
-	
+	# Diffs that follow moved and reordered code better than the default.
+	algorithm = histogram
+	colorMoved = default
+
 [merge]
 	tool = vimdiff
+	# Conflict markers also show the common ancestor, without the lines both sides share.
+	conflictstyle = zdiff3
+
+# Remember how each conflict was resolved and reuse it, e.g. when a gt restack hits
+# the same conflict again. autoupdate stages the reused resolution.
+[rerere]
+	enabled = true
+	autoupdate = true
+
+[fetch]
+	prune = true
+
+[branch]
+	sort = -committerdate
+
+[column]
+	ui = auto
+
+[commit]
+	# Show the diff below the message in the commit editor.
+	verbose = true
+
+[help]
+	autocorrect = prompt
 
 # Machine-specific settings (e.g. a different user.email). Keep this block last so
 # its values win. Git skips the include when the file does not exist.

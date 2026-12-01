@@ -22,9 +22,9 @@ client:
   tmux:
     status-bg: "default"
     status-fg: "{FG}"
-    window-status-format: " #I:#W "
+    window-status-format: " #{?window_bell_flag,#[fg=red]󰂞 ,}#I:#W "
     window-status-current-format: "#[fg={PURPLE}]#[fg={BG0},bg={PURPLE},bold]#I:#W#[bg=default,fg={PURPLE},nobold]"
-    status-left: "#{?client_prefix,#[fg=red]#[bg=red]#[fg={BG0}]󰠠 #S#[bg=default]#[fg=red] ,#[fg={PURPLE}]#[bg={PURPLE}]#[fg={BG0}]#[bold]󰇄 #S#[bg=default]#[nobold]#[fg={PURPLE}] } "
+    status-left: "#{?client_prefix,#[fg=red]#[bg=red]#[fg={BG0}]󰠠 #S#[bg=default]#[fg=red] ,#[fg={PURPLE}]#[bg={PURPLE}]#[fg={BG0}]#[bold]󰇄 #S#[bg=default]#[nobold]#[fg={PURPLE}] } #{?#{E:@status_left_extra},#[fg={ORANGE}]#{@pill_left}#[bg={ORANGE}]#[fg={BG0}]#[bold]#{E:@status_left_extra} #[bg=default]#[nobold]#[fg={ORANGE}]#{@pill_right} ,}"
     status-right: "#{?#($HOME/.tmux_scripts/git-status.sh #{pane_current_path}),#[fg={AQUA}]#[bg={AQUA}]#[fg={BG0}]#($HOME/.tmux_scripts/git-status.sh #{pane_current_path}) #[fg={BLUE}]#[bg={AQUA}],#[fg={BLUE}]}#[bg={BLUE}]#[fg={BG0}] 󰥔 %H:%M #[fg={PURPLE}]#[bg={BLUE}]#[bg={PURPLE}]#[fg={BG0}] 󰃭 %Y-%m-%d #[bg=default]#[fg={PURPLE}]"
     pane-border-format: "#{?#{&&:#{pane_at_bottom},#{pane_at_right}},#[align=right]#{?#($HOME/.tmux_scripts/tmux-spotify-info),#[fg={GREEN}]#[bg={GREEN}]#[fg={BG0}]#($HOME/.tmux_scripts/tmux-spotify-info) #[fg={ORANGE}]#[bg={GREEN}],#[fg={ORANGE}]}#[bg={ORANGE}]#[fg={BG0}] #($HOME/.tmux_scripts/sysstat.py) #[bg=default]#[fg={ORANGE}],}"
 themes:
