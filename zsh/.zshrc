@@ -177,6 +177,11 @@ ts() {
   ~/.tmux_scripts/session-switcher.py "$@"
 }
 
+# The prefix + Space Command Center as a command, for launching outside tmux too.
+tcc() {
+  ~/.tmux_scripts/command-center.py "$@"
+}
+
 # Stats on the commands logged below (the same as prefix + W). `wrapped --days 30`,
 # `wrapped --all`.
 wrapped() {
